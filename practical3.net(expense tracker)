@@ -1,0 +1,125 @@
+using System;
+using System.Collections.Generic;
+
+// Class to hold one expense record
+class ExpenseItem
+{
+    public string Title;
+    public double Amount;
+    public string Category;
+
+    public ExpenseItem(string title, double amount, string category)
+    {
+        Title = title;
+        Amount = amount;
+        Category = category;
+    }
+}
+
+class ExpenseManager
+{
+    static List<ExpenseItem> expenseList = new List<ExpenseItem>();
+
+    // Add a new expense, with validation
+    static void AddExpense()
+    {
+        try
+        {
+            Console.Write("Enter Expense Title : ");
+            string title = Console.ReadLine();
+
+            Console.Write("Enter Expense Amount : ");
+            double amount = Convert.ToDouble(Console.ReadLine());
+
+            if (amount <= 0)
+            {
+                throw new Exception("Amount must be greater than 0.");
+            }
+
+            Console.Write("Enter Expense Category : ");
+            string category = Console.ReadLine();
+
+            expenseList.Add(new ExpenseItem(title, amount, category));
+            Console.WriteLine("Expense added successfully!");
+        }
+        catch (FormatException)
+        {
+            Console.WriteLine("Error: Please enter a valid numeric amount.");
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+
+    // Show all expenses with total
+    static void ShowExpenses()
+    {
+        try
+        {
+            if (expenseList.Count == 0)
+            {
+                throw new Exception("No expenses recorded yet.");
+            }
+
+            double total = 0;
+            Console.WriteLine("\n----- EXPENSE LIST -----");
+
+            foreach (ExpenseItem item in expenseList)
+            {
+                Console.WriteLine("Title : " + item.Title +
+                    " | Amount : Rs." + item.Amount +
+                    " | Category : " + item.Category);
+                total += item.Amount;
+            }
+
+            Console.WriteLine("-------------------------");
+            Console.WriteLine("Total Expense : Rs." + total);
+        }
+        catch (Exception ex)
+        {
+            Console.WriteLine("Error: " + ex.Message);
+        }
+    }
+
+    static void Main()
+    {
+        while (true)
+        {
+            try
+            {
+                Console.WriteLine("\n===== EXPENSE TRACKING SYSTEM =====");
+                Console.WriteLine("1. Add Expense");
+                Console.WriteLine("2. Show Expenses");
+                Console.WriteLine("3. Exit");
+                Console.Write("Enter your choice : ");
+
+                int choice = Convert.ToInt32(Console.ReadLine());
+
+                switch (choice)
+                {
+                    case 1:
+                        AddExpense();
+                        break;
+                    case 2:
+                        ShowExpenses();
+                        break;
+                    case 3:
+                        Console.WriteLine("Program Ended.");
+                        return;
+                    default:
+                        Console.WriteLine("Invalid choice!");
+                        break;
+                }
+            }
+            catch (FormatException)
+            {
+                Console.WriteLine("Error: Please enter a valid number.");
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine("Unexpected Error : " + ex.Message);
+            }
+        }
+    }
+}
